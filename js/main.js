@@ -85,6 +85,35 @@ function showMessage(el) {
   el.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
+// ---- Fix 5b: lead and WhatsApp event tracking ----
+// Fires into Google Analytics 4 (gtag) and the Meta Pixel (fbq) when either
+// is present on the page. Both calls are guarded, so nothing breaks before
+// the GA4 measurement ID and Pixel code are added.
+// Kept here rather than pasted into every page: main.js already loads on
+// every page, and a scattered copy is exactly how the scroll fix got lost
+// three times.
+function mpTrackLead(formName) {
+  if (window.gtag) gtag("event", "generate_lead", { form: formName });
+  if (window.fbq) fbq("track", "Lead");
+}
+
+// Which form name to report for each Supabase table.
+var MP_FORM_NAMES = {
+  check_requests: "check",
+  sell_submissions: "sell",
+  buy_inquiries: "buy",
+  fraud_reports: "report",
+  referrers: "refer",
+};
+
+// Count WhatsApp clicks, anywhere on any page.
+document.addEventListener("click", function (e) {
+  var a = e.target.closest('a[href*="wa.me"]');
+  if (!a) return;
+  if (window.gtag) gtag("event", "whatsapp_click", { link_url: a.href });
+  if (window.fbq) fbq("track", "Contact");
+});
+
 document.addEventListener("DOMContentLoaded", function () {
 
   // ---- Referrer signup (Refer & Earn page) ----
@@ -168,6 +197,7 @@ document.addEventListener("DOMContentLoaded", function () {
           }
 
           signupForm.reset();
+          mpTrackLead("refer");
           if (suSuccess) showMessage(suSuccess);
         })
         .catch(function (err) {
@@ -284,6 +314,7 @@ document.addEventListener("DOMContentLoaded", function () {
           if (response.ok) {
             form.reset();
             resetConditionalFields(form);
+            mpTrackLead(MP_FORM_NAMES[table] || table);
             if (successEl) showMessage(successEl);
             return null;
           }

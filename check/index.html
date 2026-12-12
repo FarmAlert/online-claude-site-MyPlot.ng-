@@ -4,12 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CheckMyPlot — Assurance, Insight, Foresight | MyPlot by 7Ai</title>
-<meta name="description" content="Request an AI powered land risk report for any plot in Abuja or Lagos. Assurance is mandatory. Insight adds flood and land use screening. Foresight adds valuation and forecast.">
+<meta name="description" content="Request an AI powered land risk report for any plot in Abuja. Assurance is mandatory. Insight adds flood and land use screening. Foresight adds valuation and forecast.">
 <link rel="icon" type="image/svg+xml" href="../assets/logo/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
+<!-- Fix 5a: Google Analytics 4. Replace G-XXXXXXX (twice) with the GA4 measurement ID. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-XXXXXXX');
+</script>
+<!-- Fix 5a: paste the Meta Pixel base code from Meta Events Manager here.
+     It carries the Pixel ID, so it has to be copied from the account. -->
 </head>
 <body>
 
@@ -22,7 +32,7 @@
         <circle cx="120" cy="114" r="30" fill="#A8CDB8" stroke="#112038" stroke-width="6"/>
         <path d="M107,114 L117,124 L135,101" fill="none" stroke="#112038" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
-      MyPlot<span class="dot">.NG</span><span class="brand-tag">BY 7AI</span>
+      MyPlot<span class="dot">.ng</span><span class="brand-tag">BY 7AI</span>
     </a>
     <nav class="product-tabs">
       <a href="../check/index.html" class="active">CheckMyPlot</a>
@@ -38,6 +48,7 @@
     <a href="../index.html" class="back-link">← All products</a>
     <span class="eyebrow">CHECKMYPLOT</span>
     <h1>Know what's really on that plot.</h1>
+    <p class="lede" style="font-weight:600; margin-bottom:14px;">Report in 7 working days.</p>
     <p class="lede" style="margin-bottom:40px;">CheckMyPlot is three tiers that build on each other. Assurance is mandatory for every plot. Insight and Foresight are optional, for anyone who wants a deeper picture before they commit.</p>
   </div>
 </section>
@@ -48,29 +59,73 @@
       <div class="product-card">
         <span class="product-step">MANDATORY</span>
         <h3>Assurance</h3>
-        <p>Document authentication, the AGIS and FCDA registries (Abuja), the Lagos State land registry, baseline geospatial screening, on the ground checks, court records, and community fraud reports.</p>
-        <div class="product-price">₦350,000 flat fee</div>
-        <div class="product-price-usd">$250 flat fee</div>
+        <p>Document authentication, the AGIS and FCDA registries, baseline geospatial screening, on the ground checks, court records, and community fraud reports.</p>
+        <div class="product-price">₦350,000 first plot · ₦20,000 per additional plot</div>
+        <div class="product-price-usd">$250 first plot · $15 per additional plot</div>
         <a href="#request-form" class="btn btn-primary">Start here →</a>
       </div>
       <div class="product-card mid">
         <span class="product-step">ADD ON</span>
         <h3>Insight</h3>
         <p>Waterway and flood risk, masterplan land use compliance, high tension and pipeline corridor checks, setback compliance, and erosion risk.</p>
-        <div class="product-price">+₦100,000 flat fee</div>
-        <div class="product-price-usd">+$70 flat fee</div>
+        <div class="product-price">+₦100,000 first plot · +₦10,000 per additional plot</div>
+        <div class="product-price-usd">+$70 first plot · +$7 per additional plot</div>
         <a href="#request-form" class="btn btn-primary">Add to a check →</a>
       </div>
       <div class="product-card">
         <span class="product-step">ADD ON</span>
         <h3>Foresight</h3>
         <p>Comparable market valuation, a land value forecast, and a development potential assessment for the plot.</p>
-        <div class="product-price">+₦130,000 flat fee</div>
-        <div class="product-price-usd">+$90 flat fee</div>
+        <div class="product-price">+₦130,000 first plot · +₦10,000 per additional plot</div>
+        <div class="product-price-usd">+$90 first plot · +$7 per additional plot</div>
         <a href="#request-form" class="btn btn-primary">Add to a check →</a>
       </div>
     </div>
+    <p style="text-align:center; margin-top:26px;">
+      <!-- Fix 6: the 2-page redacted sample report PDF still has to be uploaded to assets/ before this goes live. -->
+      <a href="../assets/sample-report.pdf" target="_blank" rel="noopener" style="font-weight:600;">See a sample report →</a>
+    </p>
     <p class="form-note" style="text-align:center; margin-top:22px;">Dollar prices are indicative, based on an approximate exchange rate, and may vary slightly at the time of payment. Naira is the official transaction currency.</p>
+  </div>
+</section>
+
+<section class="content-section" style="padding-top:48px; padding-bottom:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How long it takes</h2>
+      <p>We confirm the scope and fee within 24 to 48 hours of your request. Your Assurance report is ready 7 working days after payment, and we walk you through it on a call. [Say whether Insight or Foresight add days.]</p>
+    </div>
+  </div>
+</section>
+
+<section class="content-section" style="padding-top:48px;">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How payment works</h2>
+    </div>
+    <div class="info-grid">
+      <div class="info-item">
+        <span class="num">STEP 1</span>
+        <h4>Send your request</h4>
+        <p>We confirm the scope and fee within 24 to 48 hours.</p>
+      </div>
+      <div class="info-item">
+        <span class="num">STEP 2</span>
+        <h4>We send you an invoice</h4>
+        <p>From MyPlot.ng Limited (RC 9844184).</p>
+      </div>
+      <div class="info-item">
+        <span class="num">STEP 3</span>
+        <h4>Pay by bank transfer</h4>
+        <p>To the company account named on the invoice. [Add card or other ways you accept.]</p>
+      </div>
+      <div class="info-item">
+        <span class="num">STEP 4</span>
+        <h4>Paying from abroad?</h4>
+        <p>The fee is charged in naira; the dollar price is a guide. [Name how buyers abroad can pay.]</p>
+      </div>
+    </div>
+    <!-- Add only if true: "We will never ask you to pay into a personal account." -->
   </div>
 </section>
 
@@ -88,8 +143,8 @@
       </div>
       <div class="info-item">
         <span class="num">02 · REGISTRY</span>
-        <h4>Registry cross check: Abuja &amp; Lagos</h4>
-        <p>Ownership status, encumbrances and litigation flags checked against the official registry: AGIS and FCDA for Abuja plots, the Lagos State land registry for Lagos plots.</p>
+        <h4>AGIS &amp; FCDA cross check</h4>
+        <p>Ownership status, encumbrances and litigation flags checked against the official registry.</p>
       </div>
       <div class="info-item">
         <span class="num">03 · SATELLITE</span>
@@ -125,7 +180,7 @@
       <div class="info-item">
         <span class="num">WATERWAYS</span>
         <h4>Drainage right of way</h4>
-        <p>Checks whether the plot sits on or near a designated water channel, a common demolition trigger in Abuja and Lagos.</p>
+        <p>Checks whether the plot sits on or near a designated water channel, a common demolition trigger in the FCT.</p>
       </div>
       <div class="info-item">
         <span class="num">FLOODING</span>
@@ -182,6 +237,36 @@
   </div>
 </section>
 
+<section class="content-section" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Buying from abroad?</h2>
+    </div>
+    <div class="info-grid">
+      <div class="info-item">
+        <span class="num">TRAVEL</span>
+        <h4>Can I check a plot without travelling?</h4>
+        <p>Yes. Send the plot details and photos of the documents on WhatsApp. We do the registry, satellite and community checks, and you get the report and a call wherever you are.</p>
+      </div>
+      <div class="info-item">
+        <span class="num">PAYMENT</span>
+        <h4>Can I pay from abroad?</h4>
+        <p>Yes. The fee is charged in naira and the dollar price is a guide. [Name how buyers abroad can pay.]</p>
+      </div>
+      <div class="info-item">
+        <span class="num">SOMEONE ELSE'S FIND</span>
+        <h4>My relative found the plot. Can you check it?</h4>
+        <p>Yes. Send us what your relative has. The report is independent, so nobody has to take anyone's word.</p>
+      </div>
+      <div class="info-item">
+        <span class="num">THE VERDICT</span>
+        <h4>Will you tell me the plot is safe?</h4>
+        <p>We never call a plot guaranteed safe. We show what every source says, where they disagree, and what to verify before you pay.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="form-section">
   <div class="wrap">
     <div class="form-card" id="request-form">
@@ -218,12 +303,12 @@
         <div class="field">
           <label for="check-plot-count">How many plots are you checking? <span class="hint">(each individually surveyed sub-parcel)</span></label>
           <input type="text" id="check-plot-count" name="plot_count" placeholder="e.g. 1, or 8 for a multi plot estate">
-          <p class="form-note" style="margin-top:8px;">₦350,000 ($250) is a flat fee covering the whole submission, whether it is one plot or a multi plot estate. Add-ons are ₦100,000 ($70) for Insight and ₦130,000 ($90) for Foresight, also flat.</p>
+          <p class="form-note" style="margin-top:8px;">₦350,000 ($250) covers your first plot. Each additional plot in the same estate or submission is ₦20,000 ($15), plus ₦10,000 ($7) per plot for each add on selected above.</p>
         </div>
 
         <div class="field">
           <label for="check-location">Plot location <span class="hint">(district, area)</span></label>
-          <input type="text" id="check-location" name="plot_location" placeholder="e.g. Gwarinpa, Abuja or Lekki, Lagos" required>
+          <input type="text" id="check-location" name="plot_location" placeholder="e.g. Gwarinpa, Abuja" required>
         </div>
 
         <div class="field">
@@ -237,6 +322,7 @@
         </div>
 
         <button type="submit" class="btn btn-primary form-submit">Submit request</button>
+        <p class="mp-wa-alt">Prefer WhatsApp? <a href="https://wa.me/2348065931712?text=CHECK" target="_blank" rel="noopener">Chat with us now</a></p>
         <div class="form-success">Thank you. Your request has been received. We will be in touch within 24 to 48 hours.</div>
         <div class="form-error">Something went wrong sending your request. Please try again, or reach us directly.</div>
         <p class="form-note">We typically respond within 24 to 48 hours. This submits a request only, payment is arranged after we confirm the scope of the check.</p>
@@ -244,8 +330,6 @@
     </div>
   </div>
 </section>
-
-<div class="lp-strip"><div class="wrap"><span class="tag">LEGAL PARTNER</span><span><b>Law Corridor</b> drafts and reviews the legal framework behind MyPlot. <a href="../index.html#legal-partner">Learn more</a></span></div></div>
 
 <footer>
   <div class="wrap">
@@ -257,14 +341,12 @@
           <circle cx="120" cy="114" r="30" fill="#A8CDB8" stroke="#112038" stroke-width="6"/>
           <path d="M107,114 L117,124 L135,101" fill="none" stroke="#112038" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        MyPlot<span class="dot">.NG</span>
+        MyPlot<span class="dot">.ng</span>
       </a>
       <div class="footer-links">
         <a href="../check/index.html">CheckMyPlot</a>
         <a href="../sell/index.html">SellMyPlot</a>
         <a href="../buy/index.html">BuyMyPlot</a>
-        <a href="../terms/index.html">Terms</a>
-        <a href="../privacy/index.html">Privacy</a>
         <a href="tel:+2348065931712">+234 (0) 806 5931 712</a>
         <a href="mailto:hello@myplot.ng">hello@myplot.ng</a>
       </div>
@@ -273,11 +355,12 @@
         <span class="tag7ai">BY 7AI</span>
       </div>
     </div>
-    <div class="footer-partner">Legal partner: <b><a href="../index.html#legal-partner" style="color:inherit">LAW CORRIDOR</a></b></div>
-    <div class="footer-legal">MyPlot.ng Limited is a registered company in the Federal Republic of Nigeria, RC 9844184. Registered address: Plot 638 Marberries Street, Katampe District, Abuja, FCT</div>
+    <div class="footer-legal">MyPlot.ng Limited is a registered company in the Federal Republic of Nigeria, RC 9844184</div>
   </div>
 </footer>
 
 <script src="../js/main.js"></script>
+<!-- Fix 1: floating WhatsApp button. Styles live in css/style.css -->
+<a href="https://wa.me/2348065931712?text=CHECK" class="mp-wa" target="_blank" rel="noopener" aria-label="Chat with MyPlot.NG on WhatsApp">WhatsApp us</a>
 </body>
 </html>

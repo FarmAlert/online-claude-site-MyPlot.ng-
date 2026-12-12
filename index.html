@@ -4,12 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MyPlot by 7Ai — CheckMyPlot, SellMyPlot, BuyMyPlot</title>
-<meta name="description" content="MyPlot has three products: CheckMyPlot for AI powered land risk reports, SellMyPlot to list a checked plot, and BuyMyPlot to browse verified land for sale in Abuja and Lagos.">
+<meta name="description" content="MyPlot has three products: CheckMyPlot for AI powered land risk reports, SellMyPlot to list a checked plot, and BuyMyPlot to browse verified land for sale in Abuja.">
 <link rel="icon" type="image/svg+xml" href="assets/logo/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<!-- Fix 5a: Google Analytics 4. Replace G-XXXXXXX (twice) with the GA4 measurement ID. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-XXXXXXX');
+</script>
+<!-- Fix 5a: paste the Meta Pixel base code from Meta Events Manager here.
+     It carries the Pixel ID, so it has to be copied from the account. -->
 </head>
 <body>
 
@@ -22,7 +32,7 @@
         <circle cx="120" cy="114" r="30" fill="#A8CDB8" stroke="#112038" stroke-width="6"/>
         <path d="M107,114 L117,124 L135,101" fill="none" stroke="#112038" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
-      MyPlot<span class="dot">.NG</span><span class="brand-tag">BY 7AI</span>
+      MyPlot<span class="dot">.ng</span><span class="brand-tag">BY 7AI</span>
     </a>
     <nav class="product-tabs">
       <a href="check/index.html">CheckMyPlot</a>
@@ -37,8 +47,13 @@
   <div class="wrap hero-inner">
     <div class="hero-grid">
       <div>
-        <h1>Land fraud <span class="accent">stops here.</span></h1>
-        <p class="lede">MyPlot checks every plot against six independent sources, documents, government registries, satellite history, and real people on the ground, before you buy, sell, or list it, in Abuja and Lagos.</p>
+        <h1>Check any Abuja plot <span class="accent">before you pay.</span></h1>
+        <p class="lede">We cross-check six independent sources: documents, AGIS and FCDA records, satellite history, the community, court records and fraud reports. You get one clear risk report in 7 working days, wherever you live. Also available in Lagos.</p>
+        <div class="hero-cta">
+          <a href="check/index.html" class="btn btn-primary">Check a plot →</a>
+          <a href="https://wa.me/2348065931712?text=CHECKLIST" class="btn btn-ghost" target="_blank" rel="noopener">Get the free buyer's checklist</a>
+        </div>
+        <p class="hero-fineprint">We never call a plot guaranteed safe. We tell you what we found and what to verify.</p>
       </div>
       <div class="plot-graphic">
         <div class="mock-titlebar">
@@ -46,7 +61,7 @@
           <span class="mock-title">CheckMyPlot — Assurance Report</span>
         </div>
         <div class="mock-body">
-        <div class="frame-label"><span>SURVEY REF: MP-0142</span><span>ABUJA · LAGOS</span></div>
+        <div class="frame-label"><span>SURVEY REF: MP-0142</span><span>FCT / ABUJA</span></div>
         <div class="plot-svg-holder">
           <svg viewBox="0 0 400 340" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustrated survey plan of a plot with beacon markers at each corner and a risk verdict stamp">
             <g stroke="#2A3A52" stroke-width="1">
@@ -116,8 +131,8 @@
       <a href="check/index.html" class="product-card">
         <span class="product-step">CHECK</span>
         <h3>CheckMyPlot</h3>
-        <p>An AI powered risk report on any plot. We cross check documents, the AGIS and FCDA registries in Abuja and the Lagos State land registry, satellite history, and on the ground and community reports before you commit.</p>
-        <div class="product-price">₦350,000 ($250) flat fee</div>
+        <p>An AI powered risk report on any plot. We cross check documents, the AGIS and FCDA registries, satellite history, and on the ground and community reports before you commit.</p>
+        <div class="product-price">₦350,000 ($250) first plot · ₦20,000 ($15) per additional plot</div>
         <span class="btn btn-primary">Check a plot →</span>
       </a>
       <a href="sell/index.html" class="product-card mid">
@@ -130,50 +145,50 @@
       <a href="buy/index.html" class="product-card">
         <span class="product-step">BUY</span>
         <h3>BuyMyPlot</h3>
-        <p>Browse checked, approved plots by location and category for free. A flat inquiry fee connects you with the seller through our buyer relations team.</p>
+        <p>Browse checked plots as they open. Join the free waitlist.</p>
         <div class="product-price">Free to browse</div>
-        <span class="btn btn-primary">Browse plots →</span>
+        <span class="btn btn-primary">Get notified →</span>
       </a>
     </div>
   </div>
 </section>
 
-<section class="legal-partner" id="legal-partner">
-  <div class="wrap lp-grid">
-    <div class="lp-copy">
-      <span class="eyebrow">OUR LEGAL PARTNER</span>
-      <h2>Law Corridor is our legal partner.</h2>
-      <p>Verification tells you what is on record. Law is what holds a purchase together. That is why MyPlot works with Law Corridor, a law firm that helps build and review the legal framework behind our services.</p>
-      <p>We will never claim a plot is guaranteed safe. We do make sure the agreements, terms and risk-report language you rely on are drafted and reviewed by lawyers.</p>
-      <div class="lp-links">
-        <a href="terms/index.html" class="btn btn-primary">Read our Terms →</a>
-        <a href="privacy/index.html" class="btn btn-ghost">Privacy Policy</a>
+<section class="content-section" style="padding-top:68px; padding-bottom:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Why buyers trust MyPlot.NG</h2>
+    </div>
+    <div class="info-grid">
+      <div class="info-item">
+        <span class="num">TRACK RECORD</span>
+        <h4>[N] plots checked in Abuja since [month]</h4>
+        <p>Every one of them cross-checked against the same six independent sources.</p>
+      </div>
+      <div class="info-item">
+        <span class="num">LEGAL PARTNER</span>
+        <h4>Law Corridor</h4>
+        <p>Law Corridor drafts our agreements and report language.</p>
+      </div>
+      <div class="info-item">
+        <span class="num">REGISTERED COMPANY</span>
+        <h4>MyPlot.ng Limited, RC 9844184</h4>
+        <p><a href="https://search.cac.gov.ng/home" target="_blank" rel="noopener">Verify us on the CAC public search</a>.</p>
       </div>
     </div>
-    <div class="lp-badge">
-      <div class="lp-label">LEGAL PARTNER OF MYPLOT.NG</div>
-      <div class="lp-name">Law Corridor</div>
-      <div class="lp-sub">Drafting and review for every MyPlot product</div>
-      <ul>
-        <li>CheckMyPlot risk-report language</li>
-        <li>SellMyPlot listing agreement</li>
-        <li>BuyMyPlot reservation terms</li>
-        <li>Terms of Use and Privacy Policy</li>
-      </ul>
-    </div>
+    <!-- TO ADD: one short case story, once a buyer agrees to be named. -->
   </div>
 </section>
 
 <section class="trust">
   <div class="wrap">
     <div class="trust-head">
-      <span class="eyebrow">WHAT STANDS BEHIND MYPLOT</span>
-      <h2>Built on a track record, not just a promise.</h2>
+      <span class="eyebrow">WE ARE NEW, HERE IS WHAT STANDS BEHIND US</span>
+      <h2>No customers to quote yet, so here is what we will show you instead.</h2>
     </div>
     <div class="trust-row">
       <div class="trust-item">
         <h4>Built by 7Ai</h4>
-        <p>Founded by Dr. Kayode Femi, an Ashoka Fellow and organizer of the Abuja AI Awareness Conference 2026, which drew 2,610 registrations against a 1,000 person target.</p>
+        <p>MyPlot.NG was founded by Dr. Kayode Femi, an Ashoka Fellow based in Abuja, and is built by 7AI. Our legal framework is drafted and reviewed by Law Corridor. Every report shows which sources agree and which conflict.</p>
       </div>
       <div class="trust-item">
         <h4>A transparent method</h4>
@@ -182,6 +197,36 @@
       <div class="trust-item">
         <h4>No overselling</h4>
         <p>We will never claim a plot is guaranteed safe. We tell you what we found and what is still worth verifying yourself.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="content-section" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Buying from abroad?</h2>
+    </div>
+    <div class="info-grid">
+      <div class="info-item">
+        <span class="num">TRAVEL</span>
+        <h4>Can I check a plot without travelling?</h4>
+        <p>Yes. Send the plot details and photos of the documents on WhatsApp. We do the registry, satellite and community checks, and you get the report and a call wherever you are.</p>
+      </div>
+      <div class="info-item">
+        <span class="num">PAYMENT</span>
+        <h4>Can I pay from abroad?</h4>
+        <p>Yes. The fee is charged in naira and the dollar price is a guide. [Name how buyers abroad can pay.]</p>
+      </div>
+      <div class="info-item">
+        <span class="num">SOMEONE ELSE'S FIND</span>
+        <h4>My relative found the plot. Can you check it?</h4>
+        <p>Yes. Send us what your relative has. The report is independent, so nobody has to take anyone's word.</p>
+      </div>
+      <div class="info-item">
+        <span class="num">THE VERDICT</span>
+        <h4>Will you tell me the plot is safe?</h4>
+        <p>We never call a plot guaranteed safe. We show what every source says, where they disagree, and what to verify before you pay.</p>
       </div>
     </div>
   </div>
@@ -217,14 +262,12 @@
           <circle cx="120" cy="114" r="30" fill="#A8CDB8" stroke="#112038" stroke-width="6"/>
           <path d="M107,114 L117,124 L135,101" fill="none" stroke="#112038" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        MyPlot<span class="dot">.NG</span>
+        MyPlot<span class="dot">.ng</span>
       </a>
       <div class="footer-links">
         <a href="check/index.html">CheckMyPlot</a>
         <a href="sell/index.html">SellMyPlot</a>
         <a href="buy/index.html">BuyMyPlot</a>
-        <a href="terms/index.html">Terms</a>
-        <a href="privacy/index.html">Privacy</a>
         <a href="tel:+2348065931712">+234 (0) 806 5931 712</a>
         <a href="mailto:hello@myplot.ng">hello@myplot.ng</a>
       </div>
@@ -233,11 +276,12 @@
         <span class="tag7ai">BY 7AI</span>
       </div>
     </div>
-    <div class="footer-partner">Legal partner: <b><a href="index.html#legal-partner" style="color:inherit">LAW CORRIDOR</a></b></div>
-    <div class="footer-legal">MyPlot.ng Limited is a registered company in the Federal Republic of Nigeria, RC 9844184. Registered address: Plot 638 Marberries Street, Katampe District, Abuja, FCT</div>
+    <div class="footer-legal">MyPlot.ng Limited is a registered company in the Federal Republic of Nigeria, RC 9844184</div>
   </div>
 </footer>
 
 <script src="js/main.js"></script>
+<!-- Fix 1: floating WhatsApp button. Styles live in css/style.css -->
+<a href="https://wa.me/2348065931712?text=CHECKLIST" class="mp-wa" target="_blank" rel="noopener" aria-label="Chat with MyPlot.NG on WhatsApp">WhatsApp us</a>
 </body>
 </html>

@@ -10,6 +10,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
+<!-- Fix 5a: Google Analytics 4. Replace G-XXXXXXX (twice) with the GA4 measurement ID. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-XXXXXXX');
+</script>
+<!-- Fix 5a: paste the Meta Pixel base code from Meta Events Manager here.
+     It carries the Pixel ID, so it has to be copied from the account. -->
 </head>
 <body>
 
@@ -22,7 +32,7 @@
         <circle cx="120" cy="114" r="30" fill="#A8CDB8" stroke="#112038" stroke-width="6"/>
         <path d="M107,114 L117,124 L135,101" fill="none" stroke="#112038" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
-      MyPlot<span class="dot">.NG</span><span class="brand-tag">BY 7AI</span>
+      MyPlot<span class="dot">.ng</span><span class="brand-tag">BY 7AI</span>
     </a>
     <nav class="product-tabs">
       <a href="../check/index.html">CheckMyPlot</a>
@@ -89,6 +99,7 @@
         </div>
 
         <button type="submit" class="btn btn-dark form-submit">Submit report</button>
+        <p class="mp-wa-alt">Prefer WhatsApp? <a href="https://wa.me/2348065931712?text=CHECKLIST" target="_blank" rel="noopener">Chat with us now</a></p>
         <div class="form-success">Thank you. Your report has been received and will be reviewed.</div>
         <div class="form-error">Something went wrong sending your report. Please try again, or reach us directly.</div>
         <p class="form-note">Your identity is never published. Reports are only made public, in aggregated form, after multiple independent reports or manual review.</p>
@@ -107,14 +118,12 @@
           <circle cx="120" cy="114" r="30" fill="#A8CDB8" stroke="#112038" stroke-width="6"/>
           <path d="M107,114 L117,124 L135,101" fill="none" stroke="#112038" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        MyPlot<span class="dot">.NG</span>
+        MyPlot<span class="dot">.ng</span>
       </a>
       <div class="footer-links">
         <a href="../check/index.html">CheckMyPlot</a>
         <a href="../sell/index.html">SellMyPlot</a>
         <a href="../buy/index.html">BuyMyPlot</a>
-        <a href="../terms/index.html">Terms</a>
-        <a href="../privacy/index.html">Privacy</a>
         <a href="tel:+2348065931712">+234 (0) 806 5931 712</a>
         <a href="mailto:hello@myplot.ng">hello@myplot.ng</a>
       </div>
@@ -123,11 +132,12 @@
         <span class="tag7ai">BY 7AI</span>
       </div>
     </div>
-    <div class="footer-partner">Legal partner: <b><a href="../index.html#legal-partner" style="color:inherit">LAW CORRIDOR</a></b></div>
-    <div class="footer-legal">MyPlot.ng Limited is a registered company in the Federal Republic of Nigeria, RC 9844184. Registered address: Plot 638 Marberries Street, Katampe District, Abuja, FCT</div>
+    <div class="footer-legal">MyPlot.ng Limited is a registered company in the Federal Republic of Nigeria, RC 9844184</div>
   </div>
 </footer>
 
 <script src="../js/main.js"></script>
+<!-- Fix 1: floating WhatsApp button. Styles live in css/style.css -->
+<a href="https://wa.me/2348065931712?text=CHECKLIST" class="mp-wa" target="_blank" rel="noopener" aria-label="Chat with MyPlot.NG on WhatsApp">WhatsApp us</a>
 </body>
 </html>
