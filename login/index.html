@@ -69,7 +69,7 @@ gtag('config','G-VWTEFRVK6H');
       <button type="submit" class="btn btn-primary form-submit" style="width:100%;">Log in</button>
       <div class="form-success" style="display:none;">Logged in. Taking you to your dashboard...</div>
       <div class="form-error" style="display:none;">Incorrect email or password. Please try again.</div>
-      <p class="form-note">Don't have a referral code yet? <a href="../refer/index.html">Sign up here</a>.</p>
+      <p class="form-note">Don't have a referral code yet? <a href="../refer/index.html">Sign up here</a>.<br>Signed up but not confirmed yet? <a href="../confirm/index.html">Enter your confirmation code</a>.</p>
     </form>
   </div>
 </div>
@@ -125,28 +125,10 @@ gtag('config','G-VWTEFRVK6H');
 
     window.MyPlotAuth.signIn(email, password)
       .then(function (session) {
-        // Does a referrer profile already exist for this account?
-        return window.MyPlotAuth.authedFetch("/rest/v1/referrers?select=id", { method: "GET" })
-          .then(function (rows) {
-            if (rows && rows.length > 0) return; // already exists, nothing to do
-
-            // First login after signup: create the profile now, using the
-            // details that were carried as auth metadata since signup.
-            var meta = session.user.user_metadata || {};
-            return window.MyPlotAuth.authedFetch("/rest/v1/referrers", {
-              method: "POST",
-              headers: { Prefer: "return=minimal" },
-              body: JSON.stringify({
-                user_id: session.user.id,
-                name: meta.name || "",
-                phone: meta.phone || "",
-                email: session.user.email,
-                bank_account_name: meta.bank_account_name || null,
-                bank_account_number: meta.bank_account_number || null,
-                bank_name: meta.bank_name || null,
-              }),
-            });
-          });
+        // First login after signup creates the profile row, using the
+        // name/phone/payout details stored as auth metadata at signup.
+        // Shared with confirm/index.html so both behave identically.
+        return window.MyPlotAuth.ensureReferrerProfile(session);
       })
       .then(function () {
         showMessage(successEl);

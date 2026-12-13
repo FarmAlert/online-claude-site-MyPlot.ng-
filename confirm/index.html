@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confirm Your Email — MyPlot by 7Ai</title>
+<meta name="description" content="Enter the six digit code we emailed you to confirm your MyPlot referrer account.">
+<link rel="icon" type="image/svg+xml" href="../assets/logo/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  .login-wrap{ max-width:440px; margin:0 auto; padding:70px 32px 100px; }
+  .login-card{ background:#fff; border:1px solid var(--line); border-radius:12px; padding:36px; }
+  .login-card h1{ font-family:var(--display); font-size:26px; color:var(--ink); margin-bottom:8px; }
+  .code-input{ font-family:var(--mono); font-size:26px; letter-spacing:8px; text-align:center; }
+  .login-card p.sub{ font-size:14px; color:var(--ink-faint); margin-bottom:28px; }
+</style>
+<!-- Fix 5a: Google Analytics 4, property myplot.ng. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VWTEFRVK6H"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-VWTEFRVK6H');
+</script>
+<!-- Fix 5a: paste the Meta Pixel base code from Meta Events Manager here.
+     It carries the Pixel ID, so it has to be copied from the account. -->
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a href="../index.html" class="brand">
+      <svg class="brand-icon" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="0" y="0" width="160" height="160" rx="34" fill="#112038" stroke="#A8CDB8" stroke-opacity="0.4" stroke-width="3"/>
+        <polygon points="40,50 108,38 120,96 36,108" fill="none" stroke="#A8CDB8" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="120" cy="114" r="30" fill="#A8CDB8" stroke="#112038" stroke-width="6"/>
+        <path d="M107,114 L117,124 L135,101" fill="none" stroke="#112038" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      MyPlot<span class="dot">.ng</span><span class="brand-tag">BY 7AI</span>
+    </a>
+    <nav class="product-tabs">
+      <a href="../check/index.html">CheckMyPlot</a>
+      <a href="../sell/index.html">SellMyPlot</a>
+      <a href="../buy/index.html">BuyMyPlot</a>
+      <a href="../login/index.html" class="nav-login">Log in</a>
+    </nav>
+  </div>
+</header>
+
+<div class="login-wrap">
+  <div class="login-card">
+    <h1>Confirm your email</h1>
+    <p class="sub">We emailed you a six digit code. Enter it below to activate your referral code.</p>
+
+    <form id="confirm-form">
+      <div class="field">
+        <label for="confirm-email">Email</label>
+        <input type="email" id="confirm-email" name="email" required>
+      </div>
+      <div class="field">
+        <label for="confirm-code">Six digit code</label>
+        <input type="text" id="confirm-code" name="token" class="code-input" inputmode="numeric"
+               autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required>
+      </div>
+      <button type="submit" class="btn btn-primary form-submit" style="width:100%;">Confirm my email</button>
+      <div class="form-success" style="display:none;">Confirmed. Taking you to your dashboard...</div>
+      <div class="form-error" style="display:none;">That code was not accepted. Check it, or request a new one by signing up again with the same email.</div>
+      <p class="form-note">Codes expire after a while. If yours has, <a href="../refer/index.html">sign up again</a> with the same email and we will send a fresh one. Already confirmed? <a href="../login/index.html">Log in</a>.</p>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-row">
+      <a href="../index.html" class="brand">
+        <svg class="brand-icon" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="0" y="0" width="160" height="160" rx="34" fill="#112038" stroke="#A8CDB8" stroke-opacity="0.4" stroke-width="3"/>
+          <polygon points="40,50 108,38 120,96 36,108" fill="none" stroke="#A8CDB8" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="120" cy="114" r="30" fill="#A8CDB8" stroke="#112038" stroke-width="6"/>
+          <path d="M107,114 L117,124 L135,101" fill="none" stroke="#112038" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        MyPlot<span class="dot">.ng</span>
+      </a>
+      <div class="footer-links">
+        <a href="../check/index.html">CheckMyPlot</a>
+        <a href="../sell/index.html">SellMyPlot</a>
+        <a href="../buy/index.html">BuyMyPlot</a>
+        <a href="tel:+2348065931712">+234 (0) 806 5931 712</a>
+        <a href="mailto:hello@myplot.ng">hello@myplot.ng</a>
+      </div>
+      <div class="footer-meta">
+        <span>© 2026 MyPlot · myplot.ng</span>
+        <span class="tag7ai">BY 7AI</span>
+      </div>
+    </div>
+    <div class="footer-legal">MyPlot.ng Limited is a registered company in the Federal Republic of Nigeria, RC 9844184</div>
+  </div>
+</footer>
+
+<!-- Fix 1: floating WhatsApp button. Styles live in css/style.css -->
+<a href="https://wa.me/2348065931712?text=CHECKLIST" class="mp-wa" target="_blank" rel="noopener" aria-label="Chat with MyPlot.NG on WhatsApp">WhatsApp us</a>
+
+<script src="../js/main.js"></script>
+<script>
+  // Prefill the email if we arrived from the signup form.
+  (function () {
+    var qs = new URLSearchParams(window.location.search);
+    if (qs.get("email")) document.getElementById("confirm-email").value = qs.get("email");
+  })();
+
+  document.getElementById("confirm-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    var form = e.target;
+    var email = form.email.value.trim();
+    var token = form.token.value.trim();
+    var successEl = document.querySelector(".form-success");
+    var errorEl = document.querySelector(".form-error");
+    var submitBtn = form.querySelector(".form-submit");
+
+    successEl.style.display = "none";
+    errorEl.style.display = "none";
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Confirming...";
+
+    window.MyPlotAuth.confirmSignup(email, token)
+      .then(function (session) {
+        // Confirming logs them straight in, so create the profile row here
+        // too. Whichever page they reach first does the same thing.
+        return window.MyPlotAuth.ensureReferrerProfile(session);
+      })
+      .then(function () {
+        showMessage(successEl);
+        window.location.href = "../dashboard/index.html";
+      })
+      .catch(function () {
+        showMessage(errorEl);
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Confirm my email";
+      });
+  });
+</script>
+</body>
+</html>

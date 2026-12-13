@@ -43,6 +43,49 @@ window.MyPlotAuth = {
     });
   },
 
+  // Confirms a signup with the 6-digit code from the email, rather than a
+  // link. Keeps people on myplot.ng instead of sending them to a
+  // supabase.co address they have no reason to trust.
+  confirmSignup: function (email, token) {
+    return fetch(SUPABASE_URL + "/auth/v1/verify", {
+      method: "POST",
+      headers: { apikey: SUPABASE_ANON_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ type: "signup", email: email, token: token }),
+    }).then(function (response) {
+      return response.json().then(function (body) {
+        if (!response.ok) throw body;
+        localStorage.setItem("myplot_session", JSON.stringify(body));
+        return body;
+      });
+    });
+  },
+
+  // Creates the referrers row the first time someone gets in, using the
+  // name, phone and bank details carried as auth metadata since signup.
+  // Shared by the login page and the confirm page, so whichever one they
+  // reach first does the same thing.
+  ensureReferrerProfile: function (session) {
+    var self = this;
+    return self.authedFetch("/rest/v1/referrers?select=id", { method: "GET" })
+      .then(function (rows) {
+        if (rows && rows.length > 0) return;
+        var meta = session.user.user_metadata || {};
+        return self.authedFetch("/rest/v1/referrers", {
+          method: "POST",
+          headers: { Prefer: "return=minimal" },
+          body: JSON.stringify({
+            user_id: session.user.id,
+            name: meta.name || "",
+            phone: meta.phone || "",
+            email: session.user.email,
+            bank_account_name: meta.bank_account_name || null,
+            bank_account_number: meta.bank_account_number || null,
+            bank_name: meta.bank_name || null,
+          }),
+        });
+      });
+  },
+
   getSession: function () {
     var raw = localStorage.getItem("myplot_session");
     return raw ? JSON.parse(raw) : null;
@@ -194,6 +237,13 @@ document.addEventListener("DOMContentLoaded", function () {
               showMessage(suError);
             }
             return;
+          }
+
+          // Carry the email over to the confirm page so they do not have to
+          // retype it alongside the code.
+          var confirmLink = suSuccess ? suSuccess.querySelector(".mp-confirm-link") : null;
+          if (confirmLink) {
+            confirmLink.href = "../confirm/index.html?email=" + encodeURIComponent(email);
           }
 
           signupForm.reset();
