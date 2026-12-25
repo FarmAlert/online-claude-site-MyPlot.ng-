@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Blog editor — MyPlot.NG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/quill/2.0.3/quill.snow.min.css" rel="stylesheet">
+<style>
+:root{
+  --navy:#112038; --sage:#A8CDB8; --green:#2F6B4F;
+  --ink:#17212B; --muted:#6b7785; --line:#e3e7ec; --bg:#f6f7f9;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;margin:0}
+a{color:var(--green)}
+.topbar{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.topbar h1{font-size:18px;font-weight:700}
+.topbar .who{margin-left:auto;font-size:13px;color:#b9c6d4;display:flex;align-items:center;gap:12px}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 20px 80px}
+
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:11px 18px;
+  font:600 14px Inter,sans-serif;cursor:pointer;background:var(--green);color:#fff;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.danger{background:#fff;color:#b3261e;border:1px solid #f0c9c6}
+.btn.small{padding:7px 12px;font-size:13px;border-radius:8px}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px}
+label{display:block;font-weight:600;font-size:13px;margin:0 0 6px}
+.hint{font-weight:400;color:var(--muted);font-size:12.5px}
+input[type=text],input[type=email],input[type=password],input[type=datetime-local],select,textarea{
+  width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;
+  font:15px Inter,sans-serif;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--sage);outline-offset:1px}
+.row{display:grid;gap:16px;margin-bottom:16px}
+@media(min-width:760px){ .row.two{grid-template-columns:1fr 1fr} .row.three{grid-template-columns:2fr 1fr 1fr} }
+
+.pill{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  padding:4px 9px;border-radius:999px}
+.pill.published{background:#e4f2ea;color:#1d6b46}
+.pill.draft{background:#eef0f3;color:#5b6773}
+.pill.scheduled{background:#fdf1dc;color:#8a6116}
+
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+td.title{font-weight:600}
+td .sub{font-weight:400;color:var(--muted);font-size:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+
+.msg{padding:12px 14px;border-radius:10px;margin-bottom:16px;font-size:14px;display:none}
+.msg.ok{background:#e4f2ea;color:#1d6b46;border:1px solid #bfe0cd}
+.msg.bad{background:#fdecea;color:#9a2c22;border:1px solid #f3cbc6}
+.msg.busy{background:#eef2f7;color:#3c4a5a;border:1px solid #d8e0ea}
+
+#editor-page{display:none}
+.ql-container{min-height:420px;font:16px/1.7 Inter,sans-serif;border-radius:0 0 10px 10px}
+.ql-toolbar{border-radius:10px 10px 0 0;background:#fff}
+.ql-editor h2{font-family:'Space Grotesk',sans-serif;font-size:23px;margin:26px 0 8px}
+.ql-editor h3{font-family:'Space Grotesk',sans-serif;font-size:19px}
+.ql-editor blockquote{border-left:3px solid var(--sage);padding-left:14px;color:#44515f}
+.ql-editor img{max-width:100%;border-radius:10px}
+
+.cover{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cover img{width:150px;height:92px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+
+.login{max-width:400px;margin:12vh auto;}
+.sticky{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);
+  padding:14px 20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sticky .spacer{margin-left:auto}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>MyPlot.NG blog editor</h1>
+  <div class="who"><span id="who"></span><button class="btn ghost small" id="logout" style="display:none">Sign out</button></div>
+</div>
+
+<!-- ============================ LOGIN ============================ -->
+<div class="wrap login" id="login-page">
+  <div class="card">
+    <h2 style="margin-bottom:6px">Sign in</h2>
+    <p class="hint" style="margin:0 0 18px">Use the MyPlot admin email and password.</p>
+    <div class="msg bad" id="login-error"></div>
+    <form id="login-form">
+      <div class="row"><div>
+        <label for="email">Email</label>
+        <input type="email" id="email" autocomplete="username" required>
+      </div></div>
+      <div class="row"><div>
+        <label for="password">Password</label>
+        <input type="password" id="password" autocomplete="current-password" required>
+      </div></div>
+      <button class="btn" type="submit" style="width:100%" id="login-btn">Sign in</button>
+    </form>
+  </div>
+</div>
+
+<!-- ============================ POST LIST ============================ -->
+<div class="wrap" id="list-page" style="display:none">
+  <div class="msg" id="list-msg"></div>
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap">
+    <h2 style="font-size:22px">Articles</h2>
+    <button class="btn" id="new-post" style="margin-left:auto">Write a new article</button>
+  </div>
+  <div class="card" style="padding:6px 16px">
+    <table>
+      <thead><tr><th>Title</th><th style="width:120px">Status</th><th style="width:150px">Date</th><th style="width:230px"></th></tr></thead>
+      <tbody id="post-rows"></tbody>
+    </table>
+    <div class="empty" id="list-empty" style="display:none">No articles yet. Press "Write a new article" to start.</div>
+  </div>
+</div>
+
+<!-- ============================ EDITOR ============================ -->
+<div class="wrap" id="editor-page">
+  <div class="msg" id="edit-msg"></div>
+
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap">
+    <button class="btn ghost small" id="back">← All articles</button>
+    <span class="pill draft" id="status-pill">Draft</span>
+    <span class="hint" id="saved-at"></span>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div>
+        <label for="f-title">Title</label>
+        <input type="text" id="f-title" placeholder="Five questions to ask before buying land in Abuja">
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="f-summary">Summary <span class="hint">One or two sentences. Shows on the blog list, in Google, and when the link is shared.</span></label>
+        <textarea id="f-summary" rows="2"></textarea>
+      </div>
+    </div>
+
+    <div class="row three">
+      <div>
+        <label for="f-slug">Web address <span class="hint">lower case, hyphens only</span></label>
+        <input type="text" id="f-slug" placeholder="questions-before-buying-land">
+      </div>
+      <div>
+        <label for="f-category">Category</label>
+        <select id="f-category">
+          <option>Owners</option><option>Selling</option><option>Buying</option><option>Guides</option>
+        </select>
+      </div>
+      <div>
+        <label for="f-author">Author</label>
+        <input type="text" id="f-author" value="Dr. Kayode Femi">
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label>Cover photo <span class="hint">optional, shows at the top of the article</span></label>
+        <div class="cover">
+          <img id="cover-preview" style="display:none" alt="">
+          <button class="btn ghost small" id="cover-btn" type="button">Upload a photo</button>
+          <button class="btn danger small" id="cover-clear" type="button" style="display:none">Remove</button>
+          <input type="file" id="cover-file" accept="image/*" hidden>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <label>The article</label>
+    <p class="hint" style="margin:-2px 0 12px">Use the toolbar for headings, bold, lists, quotes, links and images. It works like Word.</p>
+    <div id="quill"></div>
+    <p class="hint" id="wordcount" style="margin-top:10px"></p>
+  </div>
+
+  <div class="card">
+    <div class="row two">
+      <div>
+        <label for="f-when">Publish date</label>
+        <input type="datetime-local" id="f-when">
+        <p class="hint" style="margin-top:6px">Leave as is to publish now. Set a future date and time to schedule it.</p>
+      </div>
+      <div>
+        <label for="f-read">Reading time <span class="hint">filled in for you</span></label>
+        <input type="text" id="f-read" placeholder="5 min read">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sticky" id="editor-bar" style="display:none">
+  <button class="btn ghost" id="save-draft">Save draft</button>
+  <button class="btn ghost" id="preview">Preview</button>
+  <button class="btn" id="publish">Publish</button>
+  <span class="spacer"></span>
+  <button class="btn ghost" id="unpublish" style="display:none">Take offline</button>
+  <button class="btn danger" id="delete" style="display:none">Delete</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/quill/2.0.3/quill.min.js"></script>
+<script>
+// ===========================================================================
+// MyPlot.NG blog editor
+// Talks to Supabase for posts and images, and to the publish-post function
+// to write real HTML files into the GitHub repository.
+// ===========================================================================
+
+var SUPABASE_URL = "https://krxsfjzcvhvatplrttmf.supabase.co";
+var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtyeHNmanpjdmh2YXRwbHJ0dG1mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODkwNjk1MjMsImV4cCI6MjEwNDY0NTUyM30.H_rojfXJhOJHrMrL6vbr46meh27kpeoqE-7N5mSQGts";
+var SITE = "https://myplot.ng";
+var STORE_KEY = "myplot_admin_session";
+
+var session = null;
+var current = null;     // the post being edited
+var quill = null;
+var dirty = false;
+
+// ----------------------------------------------------------------- helpers
+
+function $(id) { return document.getElementById(id); }
+
+function show(page) {
+  // Set an explicit value rather than "", because the stylesheet hides some of
+  // these by default and clearing the inline style would let that rule win.
+  $("login-page").style.display  = page === "login"  ? "block" : "none";
+  $("list-page").style.display   = page === "list"   ? "block" : "none";
+  $("editor-page").style.display = page === "editor" ? "block" : "none";
+  $("editor-bar").style.display  = page === "editor" ? "flex"  : "none";
+  $("logout").style.display      = page === "login"  ? "none"  : "inline-flex";
+}
+
+function say(el, kind, text) {
+  el.className = "msg " + kind;
+  el.textContent = text;
+  el.style.display = text ? "block" : "none";
+}
+
+function slugify(s) {
+  return String(s || "").toLowerCase()
+    .replace(/[\u2018\u2019'"]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 70);
+}
+
+function localInput(iso) {
+  // an ISO timestamp as the value a datetime-local input wants
+  var d = iso ? new Date(iso) : new Date();
+  var p = function (n) { return String(n).padStart(2, "0"); };
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) +
+         "T" + p(d.getHours()) + ":" + p(d.getMinutes());
+}
+
+function prettyDate(iso) {
+  if (!iso) return "";
+  return new Date(iso).toLocaleDateString("en-GB",
+    { day: "numeric", month: "short", year: "numeric" });
+}
+
+// ------------------------------------------------------------------ supabase
+
+function api(path, options) {
+  options = options || {};
+  var headers = {
+    apikey: SUPABASE_ANON_KEY,
+    "Content-Type": "application/json"
+  };
+  if (session && session.access_token) {
+    headers.Authorization = "Bearer " + session.access_token;
+  }
+  Object.keys(options.headers || {}).forEach(function (k) {
+    headers[k] = options.headers[k];
+  });
+  return fetch(SUPABASE_URL + path, {
+    method: options.method || "GET",
+    headers: headers,
+    body: options.body
+  }).then(function (r) {
+    return r.text().then(function (text) {
+      var data = text ? JSON.parse(text) : null;
+      if (!r.ok) {
+        throw new Error((data && (data.message || data.error_description || data.error)) ||
+                        ("Request failed (" + r.status + ")"));
+      }
+      return data;
+    });
+  });
+}
+
+function saveSession(s) {
+  session = s;
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch (e) {}
+}
+
+function loadSession() {
+  try {
+    var raw = localStorage.getItem(STORE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) { return null; }
+}
+
+function signOut() {
+  session = null;
+  try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+  show("login");
+}
+
+// --------------------------------------------------------------------- login
+
+$("login-form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var btn = $("login-btn");
+  btn.disabled = true; btn.textContent = "Signing in...";
+  say($("login-error"), "bad", "");
+
+  api("/auth/v1/token?grant_type=password", {
+    method: "POST",
+    body: JSON.stringify({ email: $("email").value.trim(), password: $("password").value })
+  }).then(function (s) {
+    saveSession(s);
+    return checkAdmin();
+  }).then(function () {
+    $("password").value = "";
+    openList();
+  }).catch(function (err) {
+    session = null;
+    say($("login-error"), "bad", err.message || "Could not sign in.");
+  }).then(function () {
+    btn.disabled = false; btn.textContent = "Sign in";
+  });
+});
+
+function checkAdmin() {
+  return api("/rest/v1/admins?select=name,email").then(function (rows) {
+    if (!rows || rows.length === 0) {
+      throw new Error("This account is not set up as an admin.");
+    }
+    $("who").textContent = (session.user && session.user.email) || "";
+    return rows;
+  });
+}
+
+$("logout").addEventListener("click", signOut);
+
+// ----------------------------------------------------------------- the list
+
+function openList() {
+  show("list");
+  say($("list-msg"), "busy", "Loading...");
+  api("/rest/v1/blog_posts?select=*&order=published_at.desc.nullslast,created_at.desc")
+    .then(function (rows) {
+      say($("list-msg"), "ok", "");
+      renderRows(rows || []);
+    })
+    .catch(function (err) { say($("list-msg"), "bad", err.message); });
+}
+
+function renderRows(rows) {
+  var tbody = $("post-rows");
+  tbody.innerHTML = "";
+  $("list-empty").style.display = rows.length ? "none" : "block";
+
+  rows.forEach(function (p) {
+    var tr = document.createElement("tr");
+
+    var tdTitle = document.createElement("td");
+    tdTitle.className = "title";
+    tdTitle.textContent = p.title || "(untitled)";
+    var sub = document.createElement("div");
+    sub.className = "sub";
+    sub.textContent = p.category + " \u00b7 /blog/" + p.slug + ".html";
+    tdTitle.appendChild(sub);
+    if (p.last_error) {
+      var err = document.createElement("div");
+      err.className = "sub";
+      err.style.color = "#b3261e";
+      err.textContent = "Last attempt failed: " + p.last_error;
+      tdTitle.appendChild(err);
+    }
+
+    var tdStatus = document.createElement("td");
+    var pill = document.createElement("span");
+    pill.className = "pill " + p.status;
+    pill.textContent = p.status;
+    tdStatus.appendChild(pill);
+
+    var tdDate = document.createElement("td");
+    tdDate.textContent = prettyDate(p.published_at) || "\u2014";
+
+    var tdActions = document.createElement("td");
+    tdActions.innerHTML = '<div class="actions"></div>';
+    var box = tdActions.firstChild;
+
+    var edit = document.createElement("button");
+    edit.className = "btn ghost small";
+    edit.textContent = "Edit";
+    edit.onclick = function () { openEditor(p); };
+    box.appendChild(edit);
+
+    if (p.status === "published") {
+      var view = document.createElement("a");
+      view.className = "btn ghost small";
+      view.target = "_blank";
+      view.rel = "noopener";
+      view.href = SITE + "/blog/" + p.slug + ".html";
+      view.textContent = "View";
+      box.appendChild(view);
+    }
+
+    tr.appendChild(tdTitle); tr.appendChild(tdStatus);
+    tr.appendChild(tdDate);  tr.appendChild(tdActions);
+    tbody.appendChild(tr);
+  });
+}
+
+$("new-post").addEventListener("click", function () {
+  openEditor({
+    title: "", summary: "", slug: "", category: "Owners",
+    author: "Dr. Kayode Femi", body_html: "", cover_url: null,
+    read_time: "", status: "draft", published_at: null
+  });
+});
+
+// ------------------------------------------------------------------ editor
+
+function ensureQuill() {
+  if (quill) return;
+  quill = new Quill("#quill", {
+    theme: "snow",
+    placeholder: "Write the article here...",
+    modules: {
+      toolbar: {
+        container: [
+          [{ header: [2, 3, false] }],
+          ["bold", "italic", "link"],
+          [{ list: "ordered" }, { list: "bullet" }],
+          ["blockquote", "image"],
+          ["clean"]
+        ],
+        handlers: { image: pickBodyImage }
+      }
+    }
+  });
+  quill.on("text-change", function () {
+    dirty = true;
+    var words = quill.getText().trim().split(/\s+/).filter(Boolean).length;
+    var mins = Math.max(1, Math.round(words / 200));
+    $("wordcount").textContent = words + " words, about " + mins + " min read";
+    if (!$("f-read").value || /^\d+ min read$/.test($("f-read").value)) {
+      $("f-read").value = mins + " min read";
+    }
+  });
+}
+
+function openEditor(p) {
+  current = JSON.parse(JSON.stringify(p));
+  show("editor");
+  ensureQuill();
+  say($("edit-msg"), "ok", "");
+
+  $("f-title").value    = p.title || "";
+  $("f-summary").value  = p.summary || "";
+  $("f-slug").value     = p.slug || "";
+  $("f-category").value = p.category || "Owners";
+  $("f-author").value   = p.author || "Dr. Kayode Femi";
+  $("f-read").value     = p.read_time || "";
+  $("f-when").value     = localInput(p.published_at);
+
+  quill.root.innerHTML = p.body_html || "";
+  setCover(p.cover_url);
+  setStatus(p.status);
+  dirty = false;
+
+  $("unpublish").style.display = p.status === "published" ? "inline-flex" : "none";
+  $("delete").style.display    = p.id ? "inline-flex" : "none";
+  $("saved-at").textContent    = p.id ? "" : "Not saved yet";
+  $("f-title").focus();
+}
+
+function setStatus(s) {
+  var pill = $("status-pill");
+  pill.className = "pill " + s;
+  pill.textContent = s;
+}
+
+function setCover(url) {
+  var img = $("cover-preview");
+  if (url) {
+    img.src = url; img.style.display = "block";
+    $("cover-clear").style.display = "inline-flex";
+  } else {
+    img.removeAttribute("src"); img.style.display = "none";
+    $("cover-clear").style.display = "none";
+  }
+  if (current) current.cover_url = url || null;
+}
+
+// auto slug from the title, until it has been typed into by hand
+$("f-title").addEventListener("input", function () {
+  if (!current.id && !$("f-slug").dataset.touched) {
+    $("f-slug").value = slugify($("f-title").value);
+  }
+  dirty = true;
+});
+$("f-slug").addEventListener("input", function () {
+  this.dataset.touched = "1";
+  this.value = slugify(this.value);
+});
+["f-summary", "f-category", "f-author", "f-read", "f-when"].forEach(function (id) {
+  $(id).addEventListener("input", function () { dirty = true; });
+});
+
+$("back").addEventListener("click", function () {
+  if (dirty && !confirm("You have unsaved changes. Leave anyway?")) return;
+  openList();
+});
+
+// ------------------------------------------------------------------ images
+
+function uploadImage(file) {
+  var clean = file.name.toLowerCase().replace(/[^a-z0-9.]+/g, "-");
+  var path = Date.now() + "-" + clean;
+  return fetch(SUPABASE_URL + "/storage/v1/object/blog-images/" + path, {
+    method: "POST",
+    headers: {
+      apikey: SUPABASE_ANON_KEY,
+      Authorization: "Bearer " + session.access_token,
+      "Content-Type": file.type || "application/octet-stream"
+    },
+    body: file
+  }).then(function (r) {
+    if (!r.ok) return r.text().then(function (t) { throw new Error("Upload failed: " + t); });
+    return SUPABASE_URL + "/storage/v1/object/public/blog-images/" + path;
+  });
+}
+
+$("cover-btn").addEventListener("click", function () { $("cover-file").click(); });
+$("cover-clear").addEventListener("click", function () { setCover(null); dirty = true; });
+
+$("cover-file").addEventListener("change", function () {
+  var file = this.files && this.files[0];
+  if (!file) return;
+  say($("edit-msg"), "busy", "Uploading the photo...");
+  uploadImage(file).then(function (url) {
+    setCover(url); dirty = true;
+    say($("edit-msg"), "ok", "Photo uploaded.");
+  }).catch(function (err) {
+    say($("edit-msg"), "bad", err.message);
+  });
+  this.value = "";
+});
+
+function pickBodyImage() {
+  var input = document.createElement("input");
+  input.type = "file"; input.accept = "image/*";
+  input.onchange = function () {
+    var file = input.files && input.files[0];
+    if (!file) return;
+    say($("edit-msg"), "busy", "Uploading the image...");
+    uploadImage(file).then(function (url) {
+      var range = quill.getSelection(true);
+      quill.insertEmbed(range.index, "image", url, "user");
+      quill.setSelection(range.index + 1);
+      say($("edit-msg"), "ok", "Image added.");
+    }).catch(function (err) {
+      say($("edit-msg"), "bad", err.message);
+    });
+  };
+  input.click();
+}
+
+// -------------------------------------------------------------- save/publish
+
+function collect() {
+  var when = $("f-when").value ? new Date($("f-when").value).toISOString() : null;
+  return {
+    title: $("f-title").value.trim(),
+    summary: $("f-summary").value.trim(),
+    slug: slugify($("f-slug").value || $("f-title").value),
+    category: $("f-category").value,
+    author: $("f-author").value.trim(),
+    read_time: $("f-read").value.trim(),
+    body_html: quill.root.innerHTML.trim(),
+    cover_url: current.cover_url || null,
+    published_at: when
+  };
+}
+
+function validate(data) {
+  if (!data.title)   return "The article needs a title.";
+  if (!data.slug)    return "The article needs a web address.";
+  if (!data.summary) return "Please write a one line summary. It is what Google and WhatsApp show.";
+  if (quill.getText().trim().length < 50) return "The article is still empty.";
+  return null;
+}
+
+function saveRow(status) {
+  var data = collect();
+  data.status = status;
+  var problem = validate(data);
+  if (problem) { say($("edit-msg"), "bad", problem); return Promise.reject(new Error(problem)); }
+
+  if (current.id) {
+    return api("/rest/v1/blog_posts?id=eq." + current.id, {
+      method: "PATCH",
+      headers: { Prefer: "return=representation" },
+      body: JSON.stringify(data)
+    }).then(function (rows) { current = rows[0]; return current; });
+  }
+  data.created_by = session.user ? session.user.id : null;
+  return api("/rest/v1/blog_posts", {
+    method: "POST",
+    headers: { Prefer: "return=representation" },
+    body: JSON.stringify(data)
+  }).then(function (rows) { current = rows[0]; return current; });
+}
+
+$("save-draft").addEventListener("click", function () {
+  say($("edit-msg"), "busy", "Saving...");
+  saveRow(current.status === "published" ? "published" : "draft")
+    .then(function (p) {
+      dirty = false;
+      setStatus(p.status);
+      $("delete").style.display = "inline-flex";
+      $("saved-at").textContent = "Saved at " +
+        new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+      say($("edit-msg"), "ok",
+        p.status === "published"
+          ? "Saved. Press Publish to push the change to the live site."
+          : "Draft saved. Nothing is live yet.");
+    })
+    .catch(function (err) { say($("edit-msg"), "bad", err.message); });
+});
+
+$("preview").addEventListener("click", function () {
+  var d = collect();
+  var w = window.open("", "_blank");
+  if (!w) { say($("edit-msg"), "bad", "Your browser blocked the preview window."); return; }
+  w.document.write(
+    '<!DOCTYPE html><html><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<title>Preview: ' + d.title + '</title>' +
+    '<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">' +
+    '<link rel="stylesheet" href="' + SITE + '/assets/style.css"></head><body>' +
+    '<article class="post"><header class="post-head"><div class="wrap narrow">' +
+    '<nav class="crumbs">Home / Blog / ' + d.category + '</nav>' +
+    '<h1>' + d.title + '</h1>' +
+    '<p class="meta">By ' + d.author + ' \u00b7 ' + prettyDate(d.published_at || new Date().toISOString()) +
+    (d.read_time ? " \u00b7 " + d.read_time : "") + '</p></div></header>' +
+    (d.cover_url ? '<div class="wrap narrow"><img class="post-cover" src="' + d.cover_url + '" alt=""></div>' : "") +
+    '<div class="wrap narrow prose">' + d.body_html + '</div></article></body></html>'
+  );
+  w.document.close();
+});
+
+function callPublish(action) {
+  return fetch(SUPABASE_URL + "/functions/v1/publish-post", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: "Bearer " + session.access_token,
+      apikey: SUPABASE_ANON_KEY
+    },
+    body: JSON.stringify({ id: current.id, action: action })
+  }).then(function (r) {
+    return r.json().then(function (body) {
+      if (!r.ok || !body.ok) throw new Error(body.error || "The publish step failed.");
+      return body;
+    });
+  });
+}
+
+$("publish").addEventListener("click", function () {
+  var when = $("f-when").value ? new Date($("f-when").value) : new Date();
+  var future = when.getTime() > Date.now() + 60000;
+
+  say($("edit-msg"), "busy", future ? "Scheduling..." : "Publishing...");
+  saveRow(future ? "scheduled" : "published")
+    .then(function () {
+      if (future) {
+        setStatus("scheduled");
+        dirty = false;
+        say($("edit-msg"), "ok",
+          "Scheduled for " + when.toLocaleString("en-GB") +
+          ". It will appear on the site by itself, within about 10 minutes of that time.");
+        return null;
+      }
+      return callPublish("publish").then(function () {
+        setStatus("published");
+        dirty = false;
+        $("unpublish").style.display = "inline-flex";
+        say($("edit-msg"), "ok",
+          "Published. The site rebuilds in two or three minutes, then it is live at " +
+          SITE + "/blog/" + current.slug + ".html");
+      });
+    })
+    .catch(function (err) { say($("edit-msg"), "bad", err.message); });
+});
+
+$("unpublish").addEventListener("click", function () {
+  if (!confirm("Take this article off the live site? It stays here as a draft.")) return;
+  say($("edit-msg"), "busy", "Taking it offline...");
+  callPublish("unpublish").then(function () {
+    current.status = "draft";
+    setStatus("draft");
+    $("unpublish").style.display = "none";
+    say($("edit-msg"), "ok", "Taken offline. It is saved here as a draft.");
+  }).catch(function (err) { say($("edit-msg"), "bad", err.message); });
+});
+
+$("delete").addEventListener("click", function () {
+  if (!confirm("Delete this article permanently? This cannot be undone.")) return;
+  say($("edit-msg"), "busy", "Deleting...");
+  var done = current.status === "published"
+    ? callPublish("delete")
+    : api("/rest/v1/blog_posts?id=eq." + current.id, { method: "DELETE" });
+  done.then(function () { openList(); })
+      .catch(function (err) { say($("edit-msg"), "bad", err.message); });
+});
+
+window.addEventListener("beforeunload", function (e) {
+  if (dirty) { e.preventDefault(); e.returnValue = ""; }
+});
+
+// ------------------------------------------------------------------- start
+
+(function start() {
+  var s = loadSession();
+  if (!s) { show("login"); return; }
+  session = s;
+  checkAdmin().then(openList).catch(function () { signOut(); });
+})();
+</script>
+</body>
+</html>
